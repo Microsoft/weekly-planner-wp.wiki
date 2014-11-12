@@ -1,15 +1,15 @@
-![Screenshot 1](https://raw.github.com/nokia-developer/weekly-planner-wp/master/doc/screenshots/weekly01.jpg)&nbsp;
-![Screenshot 2](https://raw.github.com/nokia-developer/weekly-planner-wp/master/doc/screenshots/weekly03.jpg)
+![Screenshot 1](https://raw.github.com/Microsoft/weekly-planner-wp/master/doc/screenshots/weekly01.jpg)&nbsp;
+![Screenshot 2](https://raw.github.com/Microsoft/weekly-planner-wp/master/doc/screenshots/weekly03.jpg)
 
 ## Background ##
 
-Weekly Planner Silverlight is a Windows Phone port of [QML Weekly Planner](https://github.com/nokia-developer/weekly-planner-qt). See the porting notes [here](https://github.com/nokia-developer/weekly-planner-wp/wiki/Porting).
+Weekly Planner Silverlight is a Windows Phone port of [QML Weekly Planner](https://github.com/nokia-developer/weekly-planner-qt). See the porting notes [here](https://github.com/Microsoft/weekly-planner-wp/wiki/Porting).
 
 ## Design Approach ##
 
 Weekly Planner has been designed to utilise the pivot control, so that each day is in its own pivot view along with a time column. Panorama control was also considered as an option, but as it turned out neither the panorama nor the pivot were matched perfectly for this use. Pivot seemed to be more suitable for few reasons. Since individual cells stretch according to the textual content, in panorama the whole row would stretch along. Why stretch empty cells bigger, for example? Also, panorama would not allow the user to always see the time column, which would affect the usability of the app negatively. The application supports both portrait and landscape modes.
 
-![Design](https://raw.github.com/nokia-developer/weekly-planner-wp/master/doc/WP7_weekly_planner.png)
+![Design](https://raw.github.com/Microsoft/weekly-planner-wp/master/doc/WP7_weekly_planner.png)
 
 ## Implementation approach ##
 
@@ -34,7 +34,7 @@ Additionally, `MainViewModel` manages the clipboard of the application. However,
 
 The main view of the application (specified by `MainPage.xaml` and its code-behind class) consists of a pivot control with pages for each day of the week. Because the pivot of the application is slightly modified from the standard style (the selected/unselected pivot headers have different colours), it is necessary to override the default style and control template of the pivot. The default control template of the pivot was obtained using Expression Blend, and the following control template was created to set different selected/unselected colours for pivot headers based on 'Selected' and 'Unselected' `VisualStates` of `PivotHeaderItem`:
 
-```xaml
+```xml
 xmlns:controlsPrimitives="clr-namespace:Microsoft.Phone.Controls.Primitives;assembly=Microsoft.Phone.Controls"
 ...
 <Setter Property="Template">
